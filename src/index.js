@@ -466,7 +466,7 @@ const library = new FreeMidiLibrary({
   collections: "collections",
   midiDB,
   showExternalApps: true,
-  // excludeNonRedistributable: true,
+  excludeNonRedistributable: true,
   externalAppLabel: getExternalAppLabel(),
 });
 

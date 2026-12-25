@@ -100,6 +100,29 @@
         cursor: pointer;
       }
 
+
+      /* Composer filter portraits: grayscale unselected when filtering; ring on selected */
+      #composers .midi-library-composer-btn {
+        border-color: var(--bs-border-color) !important;
+        background: transparent !important;
+        transition: box-shadow 0.15s ease, border-color 0.15s ease;
+      }
+      #composers .midi-library-composer-btn img {
+        transition: filter 0.15s ease, opacity 0.15s ease;
+      }
+      #composers:has(.btn-check:checked) .midi-library-composer-btn img {
+        filter: grayscale(1);
+        opacity: 0.45;
+      }
+      #composers:has(.btn-check:checked) .btn-check:checked + .midi-library-composer-btn img {
+        filter: none;
+        opacity: 1;
+      }
+      #composers .btn-check:checked + .midi-library-composer-btn {
+        border-color: var(--bs-info) !important;
+        box-shadow: 0 0 0 3px rgba(var(--bs-info-rgb), 0.5);
+      }
+
       html[data-bs-theme="dark"] .favicon { filter: invert(1) hue-rotate(180deg); }
     </style>
     <script data-ad-client="ca-pub-6459713332128733" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
@@ -288,6 +311,98 @@
           </table>
         </div>
         <div id="pagination" class="d-flex justify-content-center"></div>
+      </div>
+      <div id="filterCenturies" class="card mt-3">
+        <h5 class="card-header">世紀でフィルター</h5>
+        <div id="centuries" class="card-body d-flex flex-wrap gap-2">
+          <input type="radio" class="btn-check" name="century-filter" id="century-15" autocomplete="off" value="15">
+          <label class="btn btn-sm btn-outline-secondary" for="century-15">15世紀</label>
+          <input type="radio" class="btn-check" name="century-filter" id="century-16" autocomplete="off" value="16">
+          <label class="btn btn-sm btn-outline-secondary" for="century-16">16世紀</label>
+          <input type="radio" class="btn-check" name="century-filter" id="century-17" autocomplete="off" value="17">
+          <label class="btn btn-sm btn-outline-secondary" for="century-17">17世紀</label>
+          <input type="radio" class="btn-check" name="century-filter" id="century-18" autocomplete="off" value="18">
+          <label class="btn btn-sm btn-outline-secondary" for="century-18">18世紀</label>
+          <input type="radio" class="btn-check" name="century-filter" id="century-19" autocomplete="off" value="19">
+          <label class="btn btn-sm btn-outline-secondary" for="century-19">19世紀</label>
+          <input type="radio" class="btn-check" name="century-filter" id="century-20" autocomplete="off" value="20">
+          <label class="btn btn-sm btn-outline-secondary" for="century-20">20世紀</label>
+        </div>
+      </div>
+      <div id="filterComposers" class="card mt-3">
+        <h5 class="card-header">作曲家でフィルター</h5>
+        <div id="composers" class="card-body d-flex flex-wrap gap-2">
+          <div class="text-center">
+            <input type="radio" class="btn-check" name="composer-filter" id="composer-bach" autocomplete="off" value="Johann Sebastian Bach">
+            <label class="btn rounded-circle p-0 overflow-hidden d-inline-flex align-items-center justify-content-center midi-library-composer-btn" for="composer-bach" title="Johann Sebastian Bach" style="width:96px;height:96px;line-height:0;box-sizing:border-box">
+              <img src="/free-midi/classical/composers/bach.webp" alt="Bach" width="96" height="96" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;flex-shrink:0">
+            </label>
+            <div><small>Bach</small></div>
+          </div>
+          <div class="text-center">
+            <input type="radio" class="btn-check" name="composer-filter" id="composer-mozart" autocomplete="off" value="Wolfgang Amadeus Mozart">
+            <label class="btn rounded-circle p-0 overflow-hidden d-inline-flex align-items-center justify-content-center midi-library-composer-btn" for="composer-mozart" title="Wolfgang Amadeus Mozart" style="width:96px;height:96px;line-height:0;box-sizing:border-box">
+              <img src="/free-midi/classical/composers/mozart.webp" alt="Mozart" width="96" height="96" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;flex-shrink:0">
+            </label>
+            <div><small>Mozart</small></div>
+          </div>
+          <div class="text-center">
+            <input type="radio" class="btn-check" name="composer-filter" id="composer-beethoven" autocomplete="off" value="Ludwig van Beethoven">
+            <label class="btn rounded-circle p-0 overflow-hidden d-inline-flex align-items-center justify-content-center midi-library-composer-btn" for="composer-beethoven" title="Ludwig van Beethoven" style="width:96px;height:96px;line-height:0;box-sizing:border-box">
+              <img src="/free-midi/classical/composers/beethoven.webp" alt="Beethoven" width="96" height="96" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;flex-shrink:0">
+            </label>
+            <div><small>Beethoven</small></div>
+          </div>
+          <div class="text-center">
+            <input type="radio" class="btn-check" name="composer-filter" id="composer-haydn" autocomplete="off" value="Joseph Haydn">
+            <label class="btn rounded-circle p-0 overflow-hidden d-inline-flex align-items-center justify-content-center midi-library-composer-btn" for="composer-haydn" title="Joseph Haydn" style="width:96px;height:96px;line-height:0;box-sizing:border-box">
+              <img src="/free-midi/classical/composers/haydn.webp" alt="Haydn" width="96" height="96" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;flex-shrink:0">
+            </label>
+            <div><small>Haydn</small></div>
+          </div>
+          <div class="text-center">
+            <input type="radio" class="btn-check" name="composer-filter" id="composer-handel" autocomplete="off" value="George Frideric Handel">
+            <label class="btn rounded-circle p-0 overflow-hidden d-inline-flex align-items-center justify-content-center midi-library-composer-btn" for="composer-handel" title="George Frideric Handel" style="width:96px;height:96px;line-height:0;box-sizing:border-box">
+              <img src="/free-midi/classical/composers/handel.webp" alt="Handel" width="96" height="96" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;flex-shrink:0">
+            </label>
+            <div><small>Handel</small></div>
+          </div>
+          <div class="text-center">
+            <input type="radio" class="btn-check" name="composer-filter" id="composer-vivaldi" autocomplete="off" value="Antonio Vivaldi">
+            <label class="btn rounded-circle p-0 overflow-hidden d-inline-flex align-items-center justify-content-center midi-library-composer-btn" for="composer-vivaldi" title="Antonio Vivaldi" style="width:96px;height:96px;line-height:0;box-sizing:border-box">
+              <img src="/free-midi/classical/composers/vivaldi.webp" alt="Vivaldi" width="96" height="96" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;flex-shrink:0">
+            </label>
+            <div><small>Vivaldi</small></div>
+          </div>
+          <div class="text-center">
+            <input type="radio" class="btn-check" name="composer-filter" id="composer-chopin" autocomplete="off" value="Chopin">
+            <label class="btn rounded-circle p-0 overflow-hidden d-inline-flex align-items-center justify-content-center midi-library-composer-btn" for="composer-chopin" title="Chopin" style="width:96px;height:96px;line-height:0;box-sizing:border-box">
+              <img src="/free-midi/classical/composers/chopin.webp" alt="Chopin" width="96" height="96" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;flex-shrink:0">
+            </label>
+            <div><small>Chopin</small></div>
+          </div>
+          <div class="text-center">
+            <input type="radio" class="btn-check" name="composer-filter" id="composer-schubert" autocomplete="off" value="Franz Schubert">
+            <label class="btn rounded-circle p-0 overflow-hidden d-inline-flex align-items-center justify-content-center midi-library-composer-btn" for="composer-schubert" title="Franz Schubert" style="width:96px;height:96px;line-height:0;box-sizing:border-box">
+              <img src="/free-midi/classical/composers/schubert.webp" alt="Schubert" width="96" height="96" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;flex-shrink:0">
+            </label>
+            <div><small>Schubert</small></div>
+          </div>
+          <div class="text-center">
+            <input type="radio" class="btn-check" name="composer-filter" id="composer-mendelssohn" autocomplete="off" value="Felix Mendelssohn">
+            <label class="btn rounded-circle p-0 overflow-hidden d-inline-flex align-items-center justify-content-center midi-library-composer-btn" for="composer-mendelssohn" title="Felix Mendelssohn" style="width:96px;height:96px;line-height:0;box-sizing:border-box">
+              <img src="/free-midi/classical/composers/mendelssohn.webp" alt="Mendelssohn" width="96" height="96" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;flex-shrink:0">
+            </label>
+            <div><small>Mendelssohn</small></div>
+          </div>
+          <div class="text-center">
+            <input type="radio" class="btn-check" name="composer-filter" id="composer-dvorak" autocomplete="off" value="Antonín Dvořák">
+            <label class="btn rounded-circle p-0 overflow-hidden d-inline-flex align-items-center justify-content-center midi-library-composer-btn" for="composer-dvorak" title="Antonín Dvořák" style="width:96px;height:96px;line-height:0;box-sizing:border-box">
+              <img src="/free-midi/classical/composers/dvorak.webp" alt="Dvořák" width="96" height="96" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;flex-shrink:0">
+            </label>
+            <div><small>Dvořák</small></div>
+          </div>
+        </div>
       </div>
       <div id="filterInstruments" class="card mt-3">
         <h5 class="card-header">楽器で検索</h5>

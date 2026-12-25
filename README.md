@@ -32,7 +32,9 @@ bash build.sh
     [MIT](https://github.com/phosphor-icons/phosphor-icons/blob/master/LICENSE)
   - [Bootstrap Icons](https://github.com/twbs/icons) is licensed under the
     [MIT](https://github.com/twbs/icons/blob/main/LICENSE.md)
-
 - Instrument icons are copied from [Twemoji](https://github.com/twitter/twemoji)
   licensed under the
   [CC-BY-4.0](https://github.com/twitter/twemoji/blob/master/LICENSE-GRAPHICS)
+- Composer portraits under `src/composers/*.webp` are public-domain images from
+  [Wikimedia Commons](https://commons.wikimedia.org/). See
+  [src/composers/ATTRIBUTION.md](src/composers/ATTRIBUTION.md) for sources.

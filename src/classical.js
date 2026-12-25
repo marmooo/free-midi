@@ -434,6 +434,46 @@ async function getSampleSoundFontList() {
   root.innerHTML = html;
 }
 
+function setFilterCenturyEvents(library) {
+  const root = document.getElementById("centuries");
+  if (!root) return;
+  const radios = root.querySelectorAll("input[type='radio']");
+  let checkedRadio = null;
+  radios.forEach((radio) => {
+    radio.addEventListener("click", () => {
+      if (radio === checkedRadio) {
+        radio.checked = false;
+        checkedRadio = null;
+        library.filterByCentury(null);
+      } else {
+        checkedRadio = radio;
+        library.filterByCentury(Number(radio.value));
+      }
+      library.table?.resetColumnWidths();
+    });
+  });
+}
+
+function setFilterComposerEvents(library) {
+  const root = document.getElementById("composers");
+  if (!root) return;
+  const radios = root.querySelectorAll("input[type='radio']");
+  let checkedRadio = null;
+  radios.forEach((radio) => {
+    radio.addEventListener("click", () => {
+      if (radio === checkedRadio) {
+        radio.checked = false;
+        checkedRadio = null;
+        library.filterByComposer(null);
+      } else {
+        checkedRadio = radio;
+        library.filterByComposer(radio.value);
+      }
+      library.table?.resetColumnWidths();
+    });
+  });
+}
+
 function setFilterInstrumentsEvents(library) {
   const radios = document.getElementById("filterInstruments")
     .querySelectorAll("input[type='radio']");
@@ -502,6 +542,8 @@ library.onExternalApp = (row) => externalAppModal.open(row);
 
 await library.load();
 
+setFilterCenturyEvents(library);
+setFilterComposerEvents(library);
 setFilterInstrumentsEvents(library);
 setConfigurationEvents();
 setSoundFontLibraryEvents();
